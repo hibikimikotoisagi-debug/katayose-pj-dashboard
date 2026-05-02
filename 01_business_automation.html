@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="_partials.js"></script>
+<script>injectCommon({caseNum:'①', title:'業務自動化PJ全体', subtitle:'108業務の棚卸し → Claude Code化  /  人件費1.2億 → 0.5億'});</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head><body>
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+
+<!-- KPIサマリー -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="card rounded-xl p-5 text-center">
+    <div class="kpi-big">3億</div><div class="kpi-label">売上（円・維持）</div>
+  </div>
+  <div class="card rounded-xl p-5 text-center">
+    <div class="kpi-big">▲58%</div><div class="kpi-label">人件費削減率</div>
+  </div>
+  <div class="card rounded-xl p-5 text-center">
+    <div class="kpi-big">+7,000万</div><div class="kpi-label">年間粗利改善（円）</div>
+  </div>
+  <div class="card rounded-xl p-5 text-center">
+    <div class="kpi-big">150→25</div><div class="kpi-label">委託スタッフ（人）</div>
+  </div>
+</section>
+
+<!-- グラフ2点 -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+  <div class="card rounded-xl p-6">
+    <h3 class="text-lg font-bold gold mb-4">人件費 vs 売上 推移</h3>
+    <canvas id="costChart" height="200"></canvas>
+  </div>
+  <div class="card rounded-xl p-6">
+    <h3 class="text-lg font-bold gold mb-4">業務自動化の進捗</h3>
+    <canvas id="autoChart" height="200"></canvas>
+  </div>
+</section>
+
+<!-- 業務カテゴリ別自動化テーブル -->
+<section class="card rounded-xl p-6 mb-8">
+  <h3 class="text-lg font-bold gold mb-4">業務カテゴリ別 自動化進捗（108業務）</h3>
+  <div class="overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead><tr class="text-left gold border-b border-slate-700">
+      <th class="py-2 px-3">カテゴリ</th><th class="py-2 px-3">業務数</th>
+      <th class="py-2 px-3">自動化済</th><th class="py-2 px-3">進捗</th>
+      <th class="py-2 px-3">月次削減時間</th></tr></thead>
+    <tbody id="cat-tbody"></tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 月次削減推移 -->
+<section class="card rounded-xl p-6 mb-8">
+  <h3 class="text-lg font-bold gold mb-4">月次 人件費削減効果（累積）</h3>
+  <canvas id="cumChart" height="120"></canvas>
+</section>
+
+</main>
+
+<script>
+const NAVY='#0B1E3F', GOLD='#C9A961', GOLDL='#E6D5A1', GREEN='#5AD896', RED='#C84A4A', BLUE='#7AB8E0';
+Chart.defaults.color = '#E6D5A1';
+Chart.defaults.borderColor = '#1F3A6A';
+
+// 1. 人件費 vs 売上
+new Chart(document.getElementById('costChart'), {
+  type:'bar',
+  data:{
+    labels:['前々期','前期','今期見込'],
+    datasets:[
+      {label:'売上（億円）', data:[2.8,3.0,3.0], backgroundColor:GOLD, yAxisID:'y'},
+      {label:'人件費（億円）', data:[1.4,1.2,0.5], backgroundColor:RED, yAxisID:'y'}
+    ]
+  },
+  options:{responsive:true, plugins:{legend:{position:'top'}},
+    scales:{y:{beginAtZero:true, grid:{color:'#1F3A6A'}}, x:{grid:{display:false}}}}
+});
+
+// 2. 自動化進捗ドーナツ
+new Chart(document.getElementById('autoChart'), {
+  type:'doughnut',
+  data:{labels:['自動化済(87)','一部自動化(15)','未着手(6)'],
+    datasets:[{data:[87,15,6], backgroundColor:[GOLD,BLUE,'#3A4A6A'], borderColor:NAVY, borderWidth:2}]},
+  options:{responsive:true, plugins:{legend:{position:'right'}}}
+});
+
+// 3. カテゴリ別テーブル
+const cats = [
+  ['営業管理', 18, 15, 240],
+  ['経理', 22, 20, 280],
+  ['人事・採用', 14, 11, 180],
+  ['マーケティング', 19, 17, 320],
+  ['カスタマーサポート', 12, 10, 160],
+  ['コーチング運営', 13, 9, 140],
+  ['広報・SNS', 10, 5, 90]
+];
+const tbody = document.getElementById('cat-tbody');
+cats.forEach(c => {
+  const pct = Math.round(c[2]/c[1]*100);
+  const bar = `<div class="bg-slate-700 rounded-full h-2 w-full"><div class="gold-bg rounded-full h-2" style="width:${pct}%"></div></div>`;
+  tbody.insertAdjacentHTML('beforeend',
+    `<tr class="border-b border-slate-800 hover:bg-slate-800/50">
+      <td class="py-2 px-3 font-bold">${c[0]}</td>
+      <td class="py-2 px-3">${c[1]}</td>
+      <td class="py-2 px-3 gold">${c[2]}</td>
+      <td class="py-2 px-3 w-1/3"><div class="flex items-center gap-2">${bar}<span class="text-xs gold">${pct}%</span></div></td>
+      <td class="py-2 px-3">${c[4] || c[3]+'h'}</td>
+    </tr>`);
+});
+
+// 4. 累積削減
+const months = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+const cum = [93,202,327,474,630,809,996,1198,1416,1640,1875,2100];  // 万円
+new Chart(document.getElementById('cumChart'), {
+  type:'line',
+  data:{labels:months,
+    datasets:[{label:'累積削減額（万円）', data:cum, borderColor:GOLD, backgroundColor:'rgba(201,169,97,.15)',
+      fill:true, tension:.3, pointRadius:4, pointBackgroundColor:GOLD}]},
+  options:{responsive:true, scales:{y:{grid:{color:'#1F3A6A'}}, x:{grid:{display:false}}}}
+});
+</script>
+</body></html>

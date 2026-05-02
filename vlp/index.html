@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動画LP制作Hub UI ｜ プロフェッショナルマーケティング株式会社</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Hiragino Kaku Gothic Pro', 'Yu Gothic', -apple-system, BlinkMacSystemFont, sans-serif; background: #050E25; color: #E6D5A1; line-height: 1.5; }
+.accent-bar { background: #C9A961; height: 4px; }
+header { background: linear-gradient(135deg, #050E25 0%, #0B1E3F 100%); color: #fff; padding: 20px 28px; border-bottom: 4px solid #C9A961; }
+header .brand { font-size: 11px; letter-spacing: .25em; color: #C9A961; margin-bottom: 4px; }
+header h1 { font-size: 26px; font-weight: bold; }
+header .subtitle { font-size: 14px; color: #E6D5A1; margin-top: 6px; }
+header .meta { font-size: 11px; color: #C9A961; margin-top: 8px; }
+.live-dot { width: 8px; height: 8px; background: #5AD896; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100% {opacity:1;} 50% {opacity:.5;} }
+
+/* common */
+.wrap { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 36px 0; border-bottom: 1px solid #1F3A6A; }
+.section h2 { font-size: 24px; color: #C9A961; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.section .lead { font-size: 14px; color: #E6D5A1; margin-bottom: 22px; }
+.card { background: linear-gradient(135deg, #0B1E3F 0%, #15294F 100%); border: 1px solid #1F3A6A; border-radius: 10px; padding: 18px; }
+.gold { color: #C9A961; }
+.gold-bg { background: #C9A961; color: #050E25; }
+.navy-mid { background: #1F3A6A; }
+
+/* KPI banner */
+.kpi-banner { background: #0B1E3F; padding: 18px 28px; border-bottom: 1px solid #C9A961; }
+.kpi-grid { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.kpi-grid .kpi { text-align: center; }
+.kpi-grid .num { font-size: 26px; font-weight: bold; color: #C9A961; }
+.kpi-grid .lbl { font-size: 11px; color: #E6D5A1; margin-top: 4px; }
+
+/* Hub-and-spoke central diagram */
+.hub-svg { width: 100%; height: 620px; background: #050E25; border-radius: 12px; border: 1px solid #1F3A6A; }
+
+/* 16-phase flow */
+.phase-flow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 12px; }
+.phase-card { background: #1F3A6A; border-radius: 8px; padding: 12px 10px; border-top: 4px solid #C9A961; transition: all .15s; }
+.phase-card.gate { background: #C9A961; color: #050E25; border-top-color: #fff; }
+.phase-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(201,169,97,.25); }
+.phase-card .num { font-size: 11px; opacity: .7; }
+.phase-card .ttl { font-size: 13px; font-weight: bold; margin-top: 2px; line-height: 1.3; }
+.phase-card .det { font-size: 10px; opacity: .8; margin-top: 4px; line-height: 1.4; }
+.phase-card.gate .num, .phase-card.gate .det { opacity: 1; color: #050E25; }
+
+/* 7 area grid */
+.area-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.area { background: linear-gradient(135deg, #0B1E3F 0%, #15294F 100%); border: 1px solid #1F3A6A; border-radius: 10px; padding: 18px; border-top: 4px solid #C9A961; }
+.area h3 { font-size: 17px; color: #C9A961; margin-bottom: 10px; }
+.area ul { list-style: none; padding-left: 0; font-size: 13px; }
+.area li { padding: 5px 0; border-bottom: 1px dashed #1F3A6A; color: #E6D5A1; }
+.area li:last-child { border-bottom: none; }
+.area li .star { color: #5AD896; font-weight: bold; }
+
+/* PDCA loop */
+.pdca-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; position: relative; }
+.pdca-step { background: linear-gradient(135deg, #0B1E3F 0%, #15294F 100%); border: 2px solid #C9A961; border-radius: 12px; padding: 18px; position: relative; }
+.pdca-step .step-no { position: absolute; top: -14px; left: 16px; background: #C9A961; color: #050E25; font-weight: bold; padding: 3px 12px; border-radius: 4px; font-size: 12px; }
+.pdca-step h4 { font-size: 16px; color: #C9A961; margin: 6px 0 8px; }
+.pdca-step ul { list-style: none; font-size: 12px; line-height: 1.7; color: #E6D5A1; }
+.pdca-step ul li:before { content: "▸ "; color: #C9A961; }
+.pdca-arrow { display: flex; align-items: center; justify-content: center; font-size: 28px; color: #C9A961; }
+
+/* Projects */
+.proj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.proj-card { background: linear-gradient(135deg, #0B1E3F 0%, #15294F 100%); border: 1px solid #1F3A6A; border-radius: 10px; padding: 14px; transition: all .15s; }
+.proj-card:hover { border-color: #C9A961; transform: translateY(-2px); }
+.proj-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 11px; }
+.proj-head .id { color: #C9A961; }
+.pill { padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: bold; }
+.pill.green { background: #1f5a3a; color: #5AD896; }
+.pill.purple { background: #4a1f5a; color: #B08AC9; }
+.pill.orange { background: #5a3a1f; color: #E6A565; }
+.pill.blue { background: #1f3a5a; color: #7AB8E0; }
+.pill.yellow { background: #5a4a1f; color: #E6D565; }
+.proj-name { font-weight: bold; font-size: 13px; margin-bottom: 8px; }
+.bar { height: 6px; background: #1F3A6A; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.bar > div { height: 100%; background: linear-gradient(90deg, #C9A961, #E6D5A1); }
+.proj-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; font-size: 10px; }
+.proj-stats > div { background: #1F3A6A; padding: 5px; border-radius: 4px; text-align: center; }
+.proj-stats .v { color: #C9A961; font-weight: bold; }
+
+/* Toolbar */
+.toolbar { background: #0B1E3F; padding: 14px 28px; border-bottom: 1px solid #1F3A6A; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.toolbar a { color: #E6D5A1; text-decoration: none; padding: 6px 14px; background: #1F3A6A; border-radius: 4px; font-size: 12px; border: 1px solid transparent; }
+.toolbar a:hover { border-color: #C9A961; color: #C9A961; }
+.toolbar a.primary { background: #C9A961; color: #050E25; font-weight: bold; }
+
+/* SVG node text */
+.hub-svg text { font-family: 'Hiragino Kaku Gothic Pro', 'Yu Gothic', sans-serif; }
+.spoke-card { cursor: pointer; transition: all .2s; }
+.spoke-card:hover { filter: brightness(1.2); }
+</style>
+</head>
+<body>
+
+<div class="accent-bar"></div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">PROFESSIONAL MARKETING CO., LTD.  ｜  VIDEO LP HUB</div>
+    <h1>📋 動画LP制作Hub UI</h1>
+    <p class="subtitle">シナリオ作成 → 撮影 → 配信 → 数値管理シート連携 → 改善 までの完全PDCAを1画面で管理</p>
+    <div class="meta"><span class="live-dot"></span>LIVE  ｜  最終更新：<span id="t"></span>  ｜  提案先：医療機器メーカー様向け補助資料  ｜  Confidential（数値はサンプル値を含む）</div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap" style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; padding:0;">
+    <a href="strategy.html" class="primary">▶ 戦略・目的・ゴール詳細</a>
+    <a href="../">📊 ダッシュボード一覧</a>
+    <a href="../01_business_automation.html">事例① 業務自動化</a>
+    <a href="../02_marketing_pdca.html">事例② マーケPDCA</a>
+    <a href="../03_meeting_pipeline.html">事例③ 議事録パイプライン</a>
+    <a href="../04_master_spoke.html">事例④ 全社情報一元化</a>
+  </div>
+</div>
+
+<!-- KPI Banner -->
+<section class="kpi-banner">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num">12本</div><div class="lbl">進行中PJ</div></div>
+    <div class="kpi"><div class="num">▲76%</div><div class="lbl">制作時間削減</div></div>
+    <div class="kpi"><div class="num">10分</div><div class="lbl">PJキャッチアップ</div></div>
+    <div class="kpi"><div class="num">90%</div><div class="lbl">採点突破率</div></div>
+    <div class="kpi"><div class="num">2.4倍</div><div class="lbl">広告ROAS改善</div></div>
+  </div>
+</section>
+
+<!-- ① ハブ＆スポーク図 -->
+<section class="section">
+  <div class="wrap">
+    <h2>🎯 全体マップ ― ユーザー（担当者）を中心に7つの画面・プロセスが連動</h2>
+    <p class="lead">中心（ユーザー）から放射状に7つの主要画面・プロセスが配置。クリックで詳細セクションにジャンプ。</p>
+    <svg class="hub-svg" viewBox="0 0 1400 620" id="hubsvg"></svg>
+  </div>
+</section>
+
+<!-- ② 16フェーズ シナリオ作成プロセス -->
+<section class="section" id="scenario">
+  <div class="wrap">
+    <h2>📊 動画LPシナリオ作成 ― 16フェーズ プロセス</h2>
+    <p class="lead">Phase 1〜14を順に通過。Phase 8（10項目採点 90点以上）が必ず通過すべき品質ゲート。</p>
+    <div class="phase-flow" id="phaseflow"></div>
+    <div class="phase-flow" id="phaseflow2" style="margin-top:8px;"></div>
+
+    <!-- 撮影前3点ゲート -->
+    <div style="margin-top:30px;">
+      <h3 style="color:#C9A961; font-size:18px; margin-bottom:10px;">🎬 撮影前 3点ゲート（合格しないと撮影に進めない）</h3>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+        <div class="card" style="border-left:4px solid #C9A961;">
+          <div style="font-size:11px; color:#E6D5A1;">GATE 1</div>
+          <div style="font-weight:bold; color:#C9A961; font-size:16px; margin:4px 0;">10色網羅 ＋ 伏線3本</div>
+          <div style="font-size:12px;">構成の漏れがないか自動チェック</div>
+        </div>
+        <div class="card" style="border-left:4px solid #C9A961;">
+          <div style="font-size:11px; color:#E6D5A1;">GATE 2</div>
+          <div style="font-weight:bold; color:#C9A961; font-size:16px; margin:4px 0;">10項目採点 90点以上</div>
+          <div style="font-size:12px;">弱点項目が3つ以下に収まっている</div>
+        </div>
+        <div class="card" style="border-left:4px solid #C9A961;">
+          <div style="font-size:11px; color:#E6D5A1;">GATE 3</div>
+          <div style="font-weight:bold; color:#C9A961; font-size:16px; margin:4px 0;">NG語チェック ゼロ</div>
+          <div style="font-size:12px;">本編／前半戦／後半戦／予告編／概要編</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ PDCAループ -->
+<section class="section" id="pdca">
+  <div class="wrap">
+    <h2>📈 配信後 PDCAループ ― 数値管理シート連携で改善が次PJに転送される</h2>
+    <p class="lead">広告配信→KPI集計→改善判断→次PJに学習転送。週次PDCAレポートはAI（Claude Code）が毎週月曜朝に自動生成。</p>
+    <div class="pdca-loop">
+
+      <div class="pdca-step">
+        <div class="step-no">PLAN</div>
+        <h4>① 配信実行</h4>
+        <ul>
+          <li>Meta広告 配信</li>
+          <li>Google広告 配信</li>
+          <li>YouTube TrueView/Shorts</li>
+          <li>LINE / メルマガ</li>
+          <li>動画LPホスティング (UTAGE等)</li>
+        </ul>
+      </div>
+
+      <div class="pdca-step">
+        <div class="step-no">DO → 集計</div>
+        <h4>② 数値管理シート連携 ★</h4>
+        <ul>
+          <li>Meta広告API → 自動集計</li>
+          <li>Google Ads API → 自動集計</li>
+          <li>YouTube Analytics → 自動集計</li>
+          <li>LINE開封・クリック → 自動集計</li>
+          <li>動画LP視聴維持率 → 自動集計</li>
+          <li>UTAGE LP CV → 自動集計</li>
+        </ul>
+      </div>
+
+      <div class="pdca-step">
+        <div class="step-no">CHECK</div>
+        <h4>③ 日次KPI＋週次PDCAレポート</h4>
+        <ul>
+          <li>インプレッション/CTR/CPC</li>
+          <li>CV/CVR/CPA/ROAS/LTV</li>
+          <li>ファネル可視化（広告→LP→CV）</li>
+          <li>視聴維持率 ヒートマップ</li>
+          <li>離脱ポイント自動検知</li>
+          <li>改善施策ランキング自動生成</li>
+        </ul>
+      </div>
+
+      <div class="pdca-step">
+        <div class="step-no">ACT → 次PJへ</div>
+        <h4>④ 改善 ＋ 学習転送</h4>
+        <ul>
+          <li>クリエイティブ差替</li>
+          <li>ターゲティング変更</li>
+          <li>配信予算最適化</li>
+          <li>LP改修・動画リカット</li>
+          <li>勝ちパターン → BM自動昇格</li>
+          <li>16フェーズへ学習反映</li>
+        </ul>
+      </div>
+
+    </div>
+    <div style="margin-top:14px; text-align:center; font-size:14px; color:#C9A961; font-weight:bold;">
+      ↻ ループ：Phase 14（PDCA改善）→ 次PJの Phase 1（要件ヒアリング）へ自動転送
+    </div>
+  </div>
+</section>
+
+<!-- ④ 7つの画面・プロセス詳細 -->
+<section class="section" id="areas">
+  <div class="wrap">
+    <h2>🗂️ 7つの画面・プロセス ― それぞれの中身</h2>
+    <p class="lead">中央のユーザー（担当者）が触るすべての画面と、裏で動くClaude自動処理の全体像。</p>
+    <div class="area-grid">
+
+      <div class="area">
+        <h3>📥 入口画面</h3>
+        <ul>
+          <li>動画LP制作依頼（ChatWork投稿）</li>
+          <li>ベンチマーク動画 選定</li>
+          <li>シナリオ案 選定</li>
+          <li>冒頭フック 選定</li>
+          <li><span class="star">★</span> 採点レビュー相談（Claude）</li>
+          <li>撮影前ゲート 申請</li>
+          <li><span class="star">★</span> 本編リライト相談（Claude）</li>
+          <li>配信結果報告</li>
+        </ul>
+      </div>
+
+      <div class="area">
+        <h3>📊 制作画面（シナリオシート）</h3>
+        <ul>
+          <li>マニュアル系 ・サイトマップ／使い方／用語集</li>
+          <li>進捗管理（全PJフェーズ進捗 12本）</li>
+          <li>16フェーズ プロセス（上の章で詳細）</li>
+          <li>BM動画ライブラリ（自社11／ライバル5）</li>
+          <li>担当者の動画タブ VLP-01〜12</li>
+          <li>採点履歴 / 撮影ガント</li>
+        </ul>
+      </div>
+
+      <div class="area">
+        <h3>🎬 撮影画面</h3>
+        <ul>
+          <li><span class="star">★</span> 撮影前 3点ゲート判定</li>
+          <li>撮影マニュアル（セット/カメラ/ライト）</li>
+          <li>カット割り（16ブロック）</li>
+          <li>衣装 / 小物 / Bロール指定</li>
+          <li>リアルタイム録画モニター</li>
+          <li>セリフ正確性（Whisper）</li>
+          <li>音声品質チェック</li>
+        </ul>
+      </div>
+
+      <div class="area">
+        <h3>📤 配信画面</h3>
+        <ul>
+          <li>Meta広告（FB / IG / Reels）</li>
+          <li>Google広告（YT TrueView / Shorts）</li>
+          <li>LINE公式（動画LP誘導）</li>
+          <li>メルマガ ステップ配信</li>
+          <li>動画LPホスティング（UTAGE / Wistia）</li>
+          <li>視聴維持率トラッキング</li>
+          <li>離脱ポイント自動検知</li>
+        </ul>
+      </div>
+
+      <div class="area">
+        <h3>📈 効果測定・改善</h3>
+        <ul>
+          <li><span class="star">★</span> 数値管理シート連携（API自動集計）</li>
+          <li>日次KPIダッシュボード（CTR/CPA/ROAS）</li>
+          <li><span class="star">★</span> 週次PDCAレポート（毎週月曜朝）</li>
+          <li>改善施策ランキング</li>
+          <li>勝ちパターン → BM自動昇格</li>
+          <li>失敗パターン → Avoid List化</li>
+          <li>16フェーズへ学習反映</li>
+        </ul>
+      </div>
+
+      <div class="area">
+        <h3>🆘 サポート画面</h3>
+        <ul>
+          <li>用語集（CVR/視聴維持率/ROAS等）</li>
+          <li><span class="star">★</span> リライト相談（Claude代替案）</li>
+          <li><span class="star">★</span> 採点相談（Claude弱点指摘）</li>
+          <li><span class="star">★</span> 撮影前相談（3点ゲート判定）</li>
+          <li>過去PJ参照（VLP-01〜12 全記録）</li>
+          <li>使い方 5分ツアー</li>
+        </ul>
+      </div>
+
+      <div class="area" style="grid-column:1/-1; border-top-color:#5AD896;">
+        <h3 style="color:#5AD896;">🤖 Claude自動処理（裏側で動く）</h3>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:8px;">
+          <div>
+            <div style="color:#5AD896; font-weight:bold; margin-bottom:6px;">受付系</div>
+            <ul style="font-size:12px;">
+              <li>dispatcher（5分間隔）</li>
+              <li>ChatWork自動応答</li>
+              <li>フェーズ遷移自動判定</li>
+            </ul>
+          </div>
+          <div>
+            <div style="color:#5AD896; font-weight:bold; margin-bottom:6px;">生成系（16フェーズ）</div>
+            <ul style="font-size:12px;">
+              <li>ペルソナ案 P3 / ベネフィット P4</li>
+              <li>常識破壊点3案 P5 / 流れ16ブロック P6</li>
+              <li>キャッチコピー P7 / 撮影ガント P7.5</li>
+              <li>撮影マニュアル P9 / テロップ案 P11</li>
+            </ul>
+          </div>
+          <div>
+            <div style="color:#5AD896; font-weight:bold; margin-bottom:6px;">分析系</div>
+            <ul style="font-size:12px;">
+              <li>10項目自動採点 P8</li>
+              <li>採点ヒートマップ P8.5</li>
+              <li>3点ゲート判定 / NG語チェック</li>
+              <li>視聴維持率分析 P13 / 改善案 P14</li>
+            </ul>
+          </div>
+          <div>
+            <div style="color:#5AD896; font-weight:bold; margin-bottom:6px;">データ管理＋PDCA</div>
+            <ul style="font-size:12px;">
+              <li>シート自動更新 / BM自動昇格</li>
+              <li>採点履歴蓄積 / PDF自動配布</li>
+              <li>★ 週次PDCAレポート（毎週月曜朝）</li>
+              <li>全12PJ KPIサマリー</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ プロジェクト一覧 -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <h2>📁 進行中プロジェクト一覧（12本）</h2>
+    <p class="lead">フィルタ・採点・成果がリアルタイムで見える。各カードクリックで詳細PJページへ。</p>
+    <div class="proj-grid" id="projlist"></div>
+  </div>
+</section>
+
+<footer style="background:#050E25; padding:24px; text-align:center; border-top:1px solid #1F3A6A;">
+  <div style="font-size:12px; color:#E6D5A1;">
+    提案者：片寄  ｜  技術パートナー：プロフェッショナルマーケティング株式会社<br>
+    <span style="font-size:11px; color:#C9A961;">本UIは医療機器メーカー様向け提案資料の補助デモです。データはサンプル値を含みます。</span>
+  </div>
+</footer>
+<div class="accent-bar"></div>
+
+<script>
+// LIVE時刻
+setInterval(()=>{document.getElementById('t').textContent=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});},1000);
+
+// ハブ＆スポーク SVG
+const svg = document.getElementById('hubsvg');
+const cx = 700, cy = 310, R = 230;
+const spokes = [
+  ['📥', '入口画面', '#scenario', '#7AB8E0',  -90],
+  ['📊', '制作画面（シナリオシート）', '#scenario', '#C9A961', -38.5],
+  ['🎬', '撮影画面', '#areas', '#E6A565', 13],
+  ['📤', '配信画面', '#areas', '#5AD896', 64.5],
+  ['📈', '効果測定・改善', '#pdca', '#FFD166', 116],
+  ['🆘', 'サポート画面', '#areas', '#B08AC9', 167.5],
+  ['🤖', 'Claude自動処理', '#areas', '#5AD896', 219],
+];
+// 中心のユーザー
+svg.insertAdjacentHTML('beforeend', `
+  <defs>
+    <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E6D5A1"/>
+      <stop offset="100%" stop-color="#C9A961"/>
+    </radialGradient>
+  </defs>
+  <circle cx="${cx}" cy="${cy}" r="98" fill="url(#centerGrad)" stroke="#fff" stroke-width="3"/>
+  <text x="${cx}" y="${cy-22}" text-anchor="middle" fill="#050E25" font-size="36">🎯</text>
+  <text x="${cx}" y="${cy+12}" text-anchor="middle" fill="#050E25" font-size="18" font-weight="bold">ユーザー</text>
+  <text x="${cx}" y="${cy+34}" text-anchor="middle" fill="#050E25" font-size="13">動画LP制作担当者</text>
+`);
+spokes.forEach((s, i) => {
+  const ang = s[4] * Math.PI / 180;
+  const x = cx + R * Math.cos(ang);
+  const y = cy + R * Math.sin(ang);
+  // line
+  svg.insertAdjacentHTML('beforeend',
+    `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${s[3]}" stroke-width="3" stroke-dasharray="6,4" opacity="0.6"/>`);
+  // node card
+  svg.insertAdjacentHTML('beforeend', `
+    <a href="${s[2]}" class="spoke-card">
+      <rect x="${x-100}" y="${y-46}" width="200" height="92" rx="12" fill="#0B1E3F" stroke="${s[3]}" stroke-width="2.5"/>
+      <text x="${x}" y="${y-12}" text-anchor="middle" font-size="32">${s[0]}</text>
+      <text x="${x}" y="${y+22}" text-anchor="middle" fill="${s[3]}" font-size="14" font-weight="bold">${s[1]}</text>
+    </a>
+  `);
+});
+// ループ矢印 (配信 → 効果測定 → 改善 → 制作)
+svg.insertAdjacentHTML('beforeend', `
+  <path d="M 1150 470 Q 1280 320 1150 170" fill="none" stroke="#5AD896" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#5AD896"/></marker></defs>
+  <text x="1300" y="320" fill="#5AD896" font-size="13" font-weight="bold">↻ PDCA</text>
+  <text x="1300" y="338" fill="#5AD896" font-size="11">次PJへ学習転送</text>
+`);
+
+// 16フェーズ
+const phases = [
+  ['Phase 1', '要件ヒアリング', '顧客課題把握'],
+  ['Phase 2', '課題分析', 'ペイン言語化'],
+  ['Phase 3', 'ペルソナ設計', '視聴者像確定'],
+  ['Phase 4', 'ベネフィット抽出', 'After状態言語化'],
+  ['Phase 5', '常識破壊点', '冒頭フック設計'],
+  ['Phase 6', '流れ設計', '16ブロック骨格'],
+  ['Phase 7', '言葉選び', 'キラーワード確定'],
+  ['Phase 7.5', '撮影ガント', '1日撮影プラン'],
+  ['Phase 8', '10項目採点', '★90点ゲート', true],
+  ['Phase 8.5', '採点HTML可視化', '弱点ヒートマップ'],
+  ['Phase 9', '撮影マニュアル', '撮影者へ配布'],
+  ['Phase 10', '撮影実行', '1day撮影'],
+  ['Phase 11', '編集', 'カット/テロップ/SE'],
+  ['Phase 12', '配信設定', 'Meta/YT/LINE'],
+  ['Phase 13', '効果測定', 'CVR/視聴/ROAS'],
+  ['Phase 14', 'PDCA改善', '次PJへ転送', true],
+];
+const flow1 = document.getElementById('phaseflow');
+const flow2 = document.getElementById('phaseflow2');
+phases.forEach((p, i) => {
+  const target = i < 8 ? flow1 : flow2;
+  const isGate = p[3] === true;
+  target.insertAdjacentHTML('beforeend', `
+    <div class="phase-card ${isGate ? 'gate' : ''}">
+      <div class="num">${p[0]}</div>
+      <div class="ttl">${p[1]}</div>
+      <div class="det">${p[2]}</div>
+    </div>
+  `);
+});
+
+// プロジェクト
+const projs = [
+  ['VLP-12','ゆうゆうランド先生 動画LP','配信中','green',100,'92点','CV +28%','柳井'],
+  ['VLP-11','広告マーケター養成PJ','配信中','green',100,'88点','CV +15%','池田'],
+  ['VLP-10','自分ぴったり集客PJ','配信中','green',100,'95点','CV +42%','大山'],
+  ['VLP-09','菊池さんJV PJ','編集中','purple',75,'91点','–','藤田'],
+  ['VLP-08','徳武JV提携 動画LP','編集中','purple',70,'89点','–','徳武'],
+  ['VLP-07','右腕化アカデミー LP','撮影前','orange',55,'93点','–','柳井'],
+  ['VLP-06','法人コンサル片寄PJ','撮影前','orange',50,'90点','–','片寄'],
+  ['VLP-05','C.A.S.E.診断 集客LP','採点待ち','blue',40,'採点中','–','大山'],
+  ['VLP-04','B型施設PJ 動画LP','採点待ち','blue',38,'採点中','–','奥村'],
+  ['VLP-03','VSL内製化 メタPJ','企画中','yellow',20,'–','–','柳井'],
+  ['VLP-02','医療機器メーカー 提案動画','企画中','yellow',15,'–','–','片寄'],
+  ['VLP-01','右腕化アカデミー 紹介動画','企画中','yellow',10,'–','–','池田'],
+];
+const list = document.getElementById('projlist');
+projs.forEach(p => {
+  list.insertAdjacentHTML('beforeend', `
+    <div class="proj-card">
+      <div class="proj-head">
+        <span class="id">${p[0]}</span>
+        <span class="pill ${p[3]}">${p[2]}</span>
+      </div>
+      <div class="proj-name">${p[1]}</div>
+      <div style="font-size:10px; color:#E6D5A1; margin-bottom:4px;">進捗 ${p[4]}%</div>
+      <div class="bar"><div style="width:${p[4]}%"></div></div>
+      <div class="proj-stats">
+        <div><div>採点</div><div class="v">${p[5]}</div></div>
+        <div><div>成果</div><div class="v">${p[6]}</div></div>
+        <div><div>担当</div><div class="v">${p[7]}</div></div>
+      </div>
+    </div>
+  `);
+});
+</script>
+
+</body>
+</html>

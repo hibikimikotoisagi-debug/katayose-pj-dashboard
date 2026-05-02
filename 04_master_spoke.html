@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="_partials.js"></script>
+<script>injectCommon({caseNum:'④', title:'全社情報の一元化基盤', subtitle:'中心と分野別シートを連携させて全社情報を1か所に集約'});</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head><body>
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">100分</div><div class="kpi-label">新人キャッチアップ</div></div>
+  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">1/10</div><div class="kpi-label">立ち上げ時間</div></div>
+  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">23本</div><div class="kpi-label">マスターシート数</div></div>
+  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">158</div><div class="kpi-label">スポーク数</div></div>
+</section>
+
+<!-- ハブ＆スポーク図 -->
+<section class="card rounded-xl p-6 mb-8">
+  <h3 class="text-lg font-bold gold mb-4">中心と分野別の連携構造</h3>
+  <div class="relative" style="height:520px;">
+    <svg id="hubsvg" width="100%" height="100%" viewBox="0 0 900 520"></svg>
+  </div>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+  <div class="card rounded-xl p-6">
+    <h3 class="text-lg font-bold gold mb-4">新人キャッチアップ時間 推移</h3>
+    <canvas id="onbChart" height="200"></canvas>
+  </div>
+  <div class="card rounded-xl p-6">
+    <h3 class="text-lg font-bold gold mb-4">マスターシート 領域別カバレッジ</h3>
+    <canvas id="covChart" height="200"></canvas>
+  </div>
+</section>
+
+<!-- マスター一覧 -->
+<section class="card rounded-xl p-6 mb-8">
+  <h3 class="text-lg font-bold gold mb-4">マスターシート 一覧（抜粋）</h3>
+  <div class="overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead><tr class="text-left gold border-b border-slate-700">
+      <th class="py-2 px-3">No.</th><th class="py-2 px-3">マスター名</th>
+      <th class="py-2 px-3">領域</th><th class="py-2 px-3">スポーク数</th>
+      <th class="py-2 px-3">最終更新</th><th class="py-2 px-3">担当</th></tr></thead>
+    <tbody id="mbody"></tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+
+<script>
+const NAVY='#0B1E3F', GOLD='#C9A961', GOLDL='#E6D5A1', GREEN='#5AD896', BLUE='#7AB8E0', PURPLE='#B08AC9';
+Chart.defaults.color='#E6D5A1';
+
+// Hub & Spoke SVG
+const svg = document.getElementById('hubsvg');
+const cx=450, cy=260, R=180;
+const spokes=[
+  ['営業','#C9A961'],['経理','#7AB8E0'],['人事','#B08AC9'],['マーケ','#5AD896'],
+  ['コーチング','#E6A565'],['広報・SNS','#A0E6C5'],['顧客カルテ','#C97AB8'],['プロジェクト','#7AC9E0']
+];
+spokes.forEach((s,i)=>{
+  const ang = (i / spokes.length) * 2 * Math.PI - Math.PI/2;
+  const x = cx + R * Math.cos(ang);
+  const y = cy + R * Math.sin(ang);
+  svg.insertAdjacentHTML('beforeend',
+    `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${s[1]}" stroke-width="2" opacity="0.5"/>
+     <circle cx="${x}" cy="${y}" r="48" fill="#0B1E3F" stroke="${s[1]}" stroke-width="3"/>
+     <text x="${x}" y="${y-4}" text-anchor="middle" fill="${s[1]}" font-size="14" font-weight="bold">${s[0]}</text>
+     <text x="${x}" y="${y+14}" text-anchor="middle" fill="#E6D5A1" font-size="10">マスター</text>`);
+  // sub-spokes
+  for (let j=0; j<3; j++) {
+    const subAng = ang + (j-1)*0.18;
+    const sx = cx + (R+90) * Math.cos(subAng);
+    const sy = cy + (R+90) * Math.sin(subAng);
+    svg.insertAdjacentHTML('beforeend',
+      `<line x1="${x}" y1="${y}" x2="${sx}" y2="${sy}" stroke="${s[1]}" stroke-width="1" opacity="0.3"/>
+       <circle cx="${sx}" cy="${sy}" r="14" fill="#1F3A6A" stroke="${s[1]}" stroke-width="1.5"/>
+       <text x="${sx}" y="${sy+4}" text-anchor="middle" fill="${s[1]}" font-size="10">S</text>`);
+  }
+});
+// Center hub
+svg.insertAdjacentHTML('beforeend',
+  `<circle cx="${cx}" cy="${cy}" r="68" fill="#C9A961"/>
+   <text x="${cx}" y="${cy-8}" text-anchor="middle" fill="#0B1E3F" font-size="18" font-weight="bold">全社</text>
+   <text x="${cx}" y="${cy+12}" text-anchor="middle" fill="#0B1E3F" font-size="14" font-weight="bold">マスター</text>
+   <text x="${cx}" y="${cy+30}" text-anchor="middle" fill="#0B1E3F" font-size="10">相関図</text>`);
+
+new Chart(document.getElementById('onbChart'), {
+  type:'bar',
+  data:{labels:['導入前','3ヶ月後','6ヶ月後','現在'],
+    datasets:[{label:'キャッチアップ所要時間（分）', data:[600,400,250,100], backgroundColor:GOLD, borderRadius:4}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, grid:{color:'#1F3A6A'}}, x:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('covChart'), {
+  type:'radar',
+  data:{labels:['営業','経理','人事','マーケ','コーチング','広報','顧客','PJ'],
+    datasets:[
+      {label:'導入前', data:[30,40,20,50,30,10,40,20], borderColor:'#C84A4A', backgroundColor:'rgba(200,74,74,.15)'},
+      {label:'導入後', data:[95,98,90,95,88,80,92,90], borderColor:GOLD, backgroundColor:'rgba(201,169,97,.25)'}
+    ]},
+  options:{scales:{r:{angleLines:{color:'#1F3A6A'}, grid:{color:'#1F3A6A'}, pointLabels:{color:'#E6D5A1'}, ticks:{color:'#0B1E3F', backdropColor:'rgba(0,0,0,0)'}}}}
+});
+
+const masters = [
+  ['M01','業務自動化PJ全体','経営',24,'今日','柳井'],
+  ['M02','経理マスター','経理',18,'今日','田口'],
+  ['M03','人事採用マスター','人事',12,'昨日','人事'],
+  ['M04','マーケ数値管理','マーケ',22,'今日','池田'],
+  ['M05','顧客カルテ全社','顧客',45,'今日','営業'],
+  ['M06','プロジェクト相関図','PJ',35,'今日','柳井'],
+  ['M07','コーチング運営','講座',16,'今日','池田泉'],
+  ['M08','広報SNS運用','広報',8,'昨日','広報'],
+];
+const mb = document.getElementById('mbody');
+masters.forEach(m=>{
+  mb.insertAdjacentHTML('beforeend',
+    `<tr class="border-b border-slate-800 hover:bg-slate-800/50">
+      <td class="py-2 px-3 gold">${m[0]}</td>
+      <td class="py-2 px-3 font-bold">${m[1]}</td>
+      <td class="py-2 px-3">${m[2]}</td>
+      <td class="py-2 px-3 gold">${m[3]}</td>
+      <td class="py-2 px-3 gold-light">${m[4]}</td>
+      <td class="py-2 px-3">${m[5]}</td>
+    </tr>`);
+});
+</script>
+</body></html>
