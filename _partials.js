@@ -16,7 +16,7 @@ function injectCommon(opts) {
     .gold{color:#C9A961;}.gold-bg{background:#C9A961;}.gold-light{color:#E6D5A1;}
     .accent-bar{background:#C9A961;height:6px;}
     .card{background:linear-gradient(135deg,#0B1E3F 0%,#15294F 100%);border:1px solid #1F3A6A;}
-    .kpi-big{font-size:3rem;font-weight:bold;color:#C9A961;line-height:1;}
+    .kpi-big{font-size:2rem;font-weight:bold;color:#C9A961;line-height:1;}
     .kpi-label{font-size:.875rem;color:#E6D5A1;margin-top:.5rem;}
     .pulse{animation:pulse 2s infinite;}
     @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.6;} }
@@ -27,17 +27,17 @@ function injectCommon(opts) {
   // Header
   const header = `
     <div class="accent-bar"></div>
-    <header class="navy-deep py-8 px-6">
+    <header class="navy-deep py-3 px-6">
       <div class="max-w-7xl mx-auto">
         <a href="index.html" class="gold-light text-sm hover:underline">← ダッシュボード一覧へ戻る</a>
         <div class="flex items-center gap-4 mt-3">
-          <span class="gold-bg text-slate-900 font-bold w-14 h-14 rounded-full flex items-center justify-center text-2xl">${caseNum}</span>
+          <span class="gold-bg text-slate-900 font-bold w-11 h-11 rounded-full flex items-center justify-center text-xl">${caseNum}</span>
           <div>
-            <h1 class="text-3xl md:text-4xl font-bold">${title}</h1>
-            <p class="text-sm gold-light mt-1">${subtitle}</p>
+            <h1 class="text-2xl md:text-3xl font-bold">${title}</h1>
+            <p class="text-xs gold-light mt-1">${subtitle}</p>
           </div>
         </div>
-        <div class="mt-4 text-xs gold-light"><span class="live-dot"></span>LIVE  ｜  最終更新：<span id="last-update"></span>  ｜  提案先：医療機器メーカー様向け補助資料  ｜  Confidential（数値はサンプル値を含む）</div>
+        <div class="mt-2 text-xs gold-light"><span class="live-dot"></span>LIVE  ｜  最終更新：<span id="last-update"></span>  ｜  提案先：医療機器メーカー様向け補助資料  ｜  Confidential（数値はサンプル値を含む）</div>
       </div>
     </header>
   `;

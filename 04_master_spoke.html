@@ -5,36 +5,36 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head><body>
 
-<main class="max-w-7xl mx-auto px-6 py-8">
+<main class="max-w-7xl mx-auto px-4 py-4">
 
-<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">100分</div><div class="kpi-label">新人キャッチアップ</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">1/10</div><div class="kpi-label">立ち上げ時間</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">23本</div><div class="kpi-label">マスターシート数</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">158</div><div class="kpi-label">スポーク数</div></div>
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">100分</div><div class="kpi-label">新人キャッチアップ</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">1/10</div><div class="kpi-label">立ち上げ時間</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">23本</div><div class="kpi-label">マスターシート数</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">158</div><div class="kpi-label">スポーク数</div></div>
 </section>
 
 <!-- ハブ＆スポーク図 -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">中心と分野別の連携構造</h3>
-  <div class="relative" style="height:520px;">
+  <div class="relative" style="height:400px;">
     <svg id="hubsvg" width="100%" height="100%" viewBox="0 0 900 520"></svg>
   </div>
 </section>
 
-<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-  <div class="card rounded-xl p-6">
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">新人キャッチアップ時間 推移</h3>
-    <canvas id="onbChart" height="200"></canvas>
+    <canvas id="onbChart" height="130"></canvas>
   </div>
-  <div class="card rounded-xl p-6">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">マスターシート 領域別カバレッジ</h3>
-    <canvas id="covChart" height="200"></canvas>
+    <canvas id="covChart" height="130"></canvas>
   </div>
 </section>
 
 <!-- マスター一覧 -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">マスターシート 一覧（抜粋）</h3>
   <div class="overflow-x-auto">
   <table class="w-full text-sm">

@@ -5,17 +5,17 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head><body>
 
-<main class="max-w-7xl mx-auto px-6 py-8">
+<main class="max-w-7xl mx-auto px-4 py-4">
 
-<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">30分</div><div class="kpi-label">会議時間（▲50%）</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">×3.0</div><div class="kpi-label">改善施策実行数</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">7本</div><div class="kpi-label">統合KPIシート</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">100%</div><div class="kpi-label">事前既読率</div></div>
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">30分</div><div class="kpi-label">会議時間（▲50%）</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">×3.0</div><div class="kpi-label">改善施策実行数</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">7本</div><div class="kpi-label">統合KPIシート</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">100%</div><div class="kpi-label">事前既読率</div></div>
 </section>
 
 <!-- ファネル -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">マーケファネル ｜ 今週の数値（ライブ）</h3>
   <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
     <div class="navy-mid rounded p-4 text-center">
@@ -47,19 +47,19 @@
 </section>
 
 <!-- グラフ2点 -->
-<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-  <div class="card rounded-xl p-6">
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">会議時間 推移</h3>
-    <canvas id="meetChart" height="200"></canvas>
+    <canvas id="meetChart" height="130"></canvas>
   </div>
-  <div class="card rounded-xl p-6">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">月次 施策実行数</h3>
-    <canvas id="actChart" height="200"></canvas>
+    <canvas id="actChart" height="130"></canvas>
   </div>
 </section>
 
 <!-- Claude Code改善案 -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">🤖 Claude Code 改善提案 ｜ 今週分</h3>
   <div class="space-y-3" id="suggestions"></div>
 </section>

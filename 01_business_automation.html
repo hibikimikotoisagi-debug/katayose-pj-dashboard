@@ -5,38 +5,38 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head><body>
 
-<main class="max-w-7xl mx-auto px-6 py-8">
+<main class="max-w-7xl mx-auto px-4 py-4">
 
 <!-- KPIサマリー -->
-<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-  <div class="card rounded-xl p-5 text-center">
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+  <div class="card rounded-xl p-3 text-center">
     <div class="kpi-big">3億</div><div class="kpi-label">売上（円・維持）</div>
   </div>
-  <div class="card rounded-xl p-5 text-center">
+  <div class="card rounded-xl p-3 text-center">
     <div class="kpi-big">▲58%</div><div class="kpi-label">人件費削減率</div>
   </div>
-  <div class="card rounded-xl p-5 text-center">
+  <div class="card rounded-xl p-3 text-center">
     <div class="kpi-big">+7,000万</div><div class="kpi-label">年間粗利改善（円）</div>
   </div>
-  <div class="card rounded-xl p-5 text-center">
+  <div class="card rounded-xl p-3 text-center">
     <div class="kpi-big">150→25</div><div class="kpi-label">委託スタッフ（人）</div>
   </div>
 </section>
 
 <!-- グラフ2点 -->
-<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-  <div class="card rounded-xl p-6">
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">人件費 vs 売上 推移</h3>
-    <canvas id="costChart" height="200"></canvas>
+    <canvas id="costChart" height="130"></canvas>
   </div>
-  <div class="card rounded-xl p-6">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">業務自動化の進捗</h3>
-    <canvas id="autoChart" height="200"></canvas>
+    <canvas id="autoChart" height="130"></canvas>
   </div>
 </section>
 
 <!-- 業務カテゴリ別自動化テーブル -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">業務カテゴリ別 自動化進捗（108業務）</h3>
   <div class="overflow-x-auto">
   <table class="w-full text-sm">
@@ -50,9 +50,9 @@
 </section>
 
 <!-- 月次削減推移 -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">月次 人件費削減効果（累積）</h3>
-  <canvas id="cumChart" height="120"></canvas>
+  <canvas id="cumChart" height="100"></canvas>
 </section>
 
 </main>

@@ -5,17 +5,17 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head><body>
 
-<main class="max-w-7xl mx-auto px-6 py-8">
+<main class="max-w-7xl mx-auto px-4 py-4">
 
-<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">×2.0</div><div class="kpi-label">タスク完了率</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">5分</div><div class="kpi-label">議事録作成（▲92%）</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">142件</div><div class="kpi-label">今月の処理会議数</div></div>
-  <div class="card rounded-xl p-5 text-center"><div class="kpi-big">98%</div><div class="kpi-label">タスク追跡率</div></div>
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">×2.0</div><div class="kpi-label">タスク完了率</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">5分</div><div class="kpi-label">議事録作成（▲92%）</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">142件</div><div class="kpi-label">今月の処理会議数</div></div>
+  <div class="card rounded-xl p-3 text-center"><div class="kpi-big">98%</div><div class="kpi-label">タスク追跡率</div></div>
 </section>
 
 <!-- パイプラインフロー -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">パイプライン処理状況（リアルタイム）</h3>
   <div class="grid grid-cols-1 md:grid-cols-5 gap-2 items-center">
     <div class="navy-mid rounded p-4 text-center">
@@ -41,19 +41,19 @@
   </div>
 </section>
 
-<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-  <div class="card rounded-xl p-6">
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">タスク完了率 推移</h3>
-    <canvas id="compChart" height="200"></canvas>
+    <canvas id="compChart" height="130"></canvas>
   </div>
-  <div class="card rounded-xl p-6">
+  <div class="card rounded-xl p-4">
     <h3 class="text-lg font-bold gold mb-4">議事録作成時間 比較</h3>
-    <canvas id="timeChart" height="200"></canvas>
+    <canvas id="timeChart" height="130"></canvas>
   </div>
 </section>
 
 <!-- 直近処理した議事録 -->
-<section class="card rounded-xl p-6 mb-8">
+<section class="card rounded-xl p-6 mb-4">
   <h3 class="text-lg font-bold gold mb-4">直近の処理ログ</h3>
   <div class="overflow-x-auto">
   <table class="w-full text-sm">
